@@ -6,3 +6,17 @@ format: html
 This file is example of results knitted in HTML formnat
 
 This part is question 5
+
+## Question 10
+
+```{r}
+library(ggplot2)
+
+data <- mtcars
+
+ggplot(data, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(title = "Scatter Plot of Weight and Miles Per Gallon",
+       x = "Weight",
+       y = "Miles Per Gallon")
+```

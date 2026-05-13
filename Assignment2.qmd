@@ -35,7 +35,11 @@ format: html
 ```
 
 The knitted file should be look like this:
-<iframe src="F:/Monash/Sem 1 - Honour/ETC5513/test/example.html" width="100%" height="500px"></iframe>
+
+```{r}
+#| echo: false
+knitr::include_graphics("F:/Download/Example Quarto Document.pdf")
+```
 
 ## 2 
 From the command line interface, initialise this folder as a git repository and push it to a GitHub repository.
@@ -75,23 +79,106 @@ To create a new branch called testbranch:
 
 - Modify the example.qmd file, and save the changes.
 
+- Add the changes to the staging area using the command: `git add example.qmd`.
+
+- Commit the changes by using the command: `git commit -m "Modified example.qmd in testbranch"`. And push to the remote repository `git push -u origin testbranch`.
+
 ## 4
 Create a folder called data, and add the data from Assignment 1 to that folder. Amend the previous commit to include the data folder. Push this amended commit to the remote.
+
+To create a folder called data and add the data from Assignment 1:
+
+- In terminal, run the command: `mkdir data` to create a new folder called data.
+
+- Move the data files from Assignment 1 into the data folder by using the command: `mv <path_to_data_files> data/`.
+
+To amend the previous commit to include the data folder:
+
+- Add the data folder to the staging area using the command: `git add data/`.
+
+- Amend the previous commit by using the command: `git commit --amend -m "Modified example.qmd and added data folder in testbranch"`.
+
+- Push the new commit to the remote repository using the command: `git push -u origin testbranch --force`. 
 
 ## 5
 Switch back to the main branch and modify example.qmd in a different way such that it will conflict with testbranch. Commit and push these changes.
 
+- Switch to the main branch by using the command: `git switch main`. (or `git switch master` if you are using master as the main branch)
+
+- Modify the example.qmd file, and save the changes.
+
+- Add the changes to the staging area using the command: `git add example.qmd`.
+
+- Commit the changes by using the command: `git commit -m "Modified example.qmd in main branch"`.
+
+- Push the changes to the remote repository using the command: `git push -u origin main` (or `git push -u origin master`).
+
 ## 6
 Merge the changes in testbranch onto main. Show the conflict and fixing the merge conflict. Push the changes to GitHub, showing the status and changes in GitHub.
+
+To merge the changes in testbranch onto main:
+
+- Switch to the main (master) branch by using the command: `git switch main` (or `git switch master`).
+
+- Merge the testbranch into main by using the command: `git merge testbranch`.
+
+- The example.qmd file will have a merge conflict. Open this file and look for the conflict markers (<<<<<<<, =======, >>>>>>>). Just remove the conflict markers and decide which changes in this file. 
+
+- After that, add the resolved file to the staging area using the command: `git add example.qmd` and commit the merge by using the command: `git commit -m "Merged testbranch into main and resolved conflicts"`.
+
+- Push the changes to GitHub using the command: `git push -u origin main` (or `git push -u origin master`).
 
 ## 7
 Tag this commit v1.0 on main using an annotated tag.
 
+- Tag the commit with an annotated tag by using the command: `git tag -a v1.0 -m "Question 7 tag"`.
+
+- Push the tag to the remote repository using the command: `git push origin v1.0`.
+
 ## 8
 Delete branch testbranch locally and on the remote.
+
+- Delete the local branch testbranch by using the command: `git branch -d testbranch`. (Make sure you are not on the testbranch)
+
+- Delete the remote branch testbranch by using the command: `git push origin --delete testbranch`.
 
 ## 9
 Show the commit log in condensed form in the terminal.
 
+- Using the command: `git log --oneline` to show the commit log in condensed form in the terminal. 
+
+- The results should look like this:
+
+```{text}
+PS F:\Monash\Sem 1 - Honour\ETC5513\Assignment 2> git log --oneline
+d068fe7 (HEAD -> master, tag: v1.0, origin/master, origin/HEAD) Merged testbranch into main and resolved conflicts
+9a849dc Modified example.qmd in main branch
+9e8c415 (master/testbranch) Modified example.qmd and added data folder in testbranch
+f6d5e2f (master/master, master/HEAD) Add the example.qmd file and its output - html
+6ddc78a Initial commit
+```
+
 ## 10
 On main, create a new section in example.qmd that includes an easy to make plot. Commit the changes, and demonstrate using the command line interface how to undo the commit without losing your local changes.
+
+- In the example.qmd file, add a new section with an easy to make plot:
+
+```{r}
+#| eval: false
+library(ggplot2)
+
+data <- mtcars
+
+ggplot(data, aes(x = wt, y = mpg)) +
+  geom_point() +
+  labs(title = "Scatter Plot of Weight and Miles Per Gallon",
+       x = "Weight",
+       y = "Miles Per Gallon")
+```
+
+- Save the changes and add the changes to the staging area using the command: `git add example.qmd`.
+
+- Commit the changes by using the command: `git commit -m "Added a new section with a plot in example.qmd"`.
+
+- To undo the commit without losing local changes, use the command: `git reset --soft HEAD~1`. This will undo the last commit but keep the changes in the staging area. You can use `git status` to verify that the changes are still there and ready to be committed again if needed. 
+
