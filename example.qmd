@@ -4,3 +4,6 @@ format: html
 ---
 
 This file is example of results knitted in HTML formnat
+
+
+Update in question 3.
