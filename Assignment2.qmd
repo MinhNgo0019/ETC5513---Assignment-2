@@ -1,0 +1,84 @@
+---
+author: Minh Chung Ngo
+title: "Assignment 2"
+format: 
+    html: default
+    pdf: default
+---
+
+## 1
+Create a new RStudio Project. In this folder, create a simple qmd file called example.qmd that can be knitted into a HTML file. Show the result of the knitted file.
+
+To create a new RStudio Project, follow these steps:
+
+- Open RStudio and click on "File" in the left side, select the "New Project"
+
+- In the New Project wizard, select "New Directory" and then "New Project". 
+
+- Enter a name for your project and choose a location to save it. Click "Create Project" to set up the new project.
+
+To create the example.qmd file in this folder, follow these steps:
+
+- Open RStudio and make sure you are in the newly created project.
+
+- In files pane, click on "New File" and select "Quarto Document".
+
+- Name the file "example.qmd" and click "OK".
+
+- In the example.qmd file, add YAML to specify the output format as HTML. For example:
+
+```[lang]
+---
+title: "Example Quarto Document"
+format: html
+---
+```
+
+The knitted file should be look like this:
+<iframe src="F:/Monash/Sem 1 - Honour/ETC5513/test/example.html" width="100%" height="500px"></iframe>
+
+## 2 
+From the command line interface, initialise this folder as a git repository and push it to a GitHub repository.
+
+To initialize the folder as a git repository and push it to GitHub, follow these steps:
+
+In your local machine:
+
+- Open the terminal in Rstudio or use your system terminal and navigate to the project directory (cd path/project).
+
+- Initialize the git repository by running the command: `git init`.
+
+- Add all files in this folder to the staging area using the command: `git add .`
+
+- Commit the changes with a message using the command: `git commit -m "Initial commit"`.
+
+In GitHub:
+
+- Create a new repository on GitHub by clicking on the "New" button on your GitHub homepage.
+
+
+
+
+## 3
+Create a new branch called testbranch. Modify the file example.qmd and add the changes to both the local and remote repositories.
+
+## 4
+Create a folder called data, and add the data from Assignment 1 to that folder. Amend the previous commit to include the data folder. Push this amended commit to the remote.
+
+## 5
+Switch back to the main branch and modify example.qmd in a different way such that it will conflict with testbranch. Commit and push these changes.
+
+## 6
+Merge the changes in testbranch onto main. Show the conflict and fixing the merge conflict. Push the changes to GitHub, showing the status and changes in GitHub.
+
+## 7
+Tag this commit v1.0 on main using an annotated tag.
+
+## 8
+Delete branch testbranch locally and on the remote.
+
+## 9
+Show the commit log in condensed form in the terminal.
+
+## 10
+On main, create a new section in example.qmd that includes an easy to make plot. Commit the changes, and demonstrate using the command line interface how to undo the commit without losing your local changes.
